@@ -2,10 +2,6 @@
 
 {% block title %}Spendly — Track Every Rupee{% endblock %}
 
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
-{% endblock %}
-
 {% block content %}
 
 <section class="lp-hero">
@@ -23,7 +19,7 @@
 
     <div class="lp-actions">
         <a href="{{ url_for('register') }}" class="lp-btn">Create free account</a>
-        <a href="#how-it-works" class="lp-btn">See how it works</a>
+        <button type="button" class="lp-btn" id="how-open" aria-haspopup="dialog">See how it works</button>
     </div>
 
     <div class="lp-preview">
@@ -62,9 +58,31 @@
             </div>
         </div>
     </div>
-
-    <div id="how-it-works"></div>
 </section>
+
+<dialog class="lp-modal" id="how-modal" aria-labelledby="how-title">
+    <div class="lp-modal-body">
+        <form method="dialog">
+            <button class="lp-modal-close" aria-label="Close">×</button>
+        </form>
+        <h2 class="lp-modal-title" id="how-title">How Spendly works</h2>
+        <ol class="lp-steps">
+            <li>
+                <h3>Create your account</h3>
+                <p>Sign up for free. No credit card needed.</p>
+            </li>
+            <li>
+                <h3>Log your expenses</h3>
+                <p>Add the amount, category, date and a short description.</p>
+            </li>
+            <li>
+                <h3>See where it goes</h3>
+                <p>Review category breakdowns and monthly summaries.</p>
+            </li>
+        </ol>
+        <a href="{{ url_for('register') }}" class="lp-btn">Create free account</a>
+    </div>
+</dialog>
 
 <section class="features">
     <div class="features-inner">
@@ -94,4 +112,15 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const howModal = document.getElementById("how-modal");
+    document.getElementById("how-open").addEventListener("click", () => howModal.showModal());
+    // A click on the dialog element itself means the backdrop was clicked
+    howModal.addEventListener("click", (event) => {
+        if (event.target === howModal) howModal.close();
+    });
+</script>
 {% endblock %}
