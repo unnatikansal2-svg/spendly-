@@ -15,3 +15,12 @@ def temp_db(tmp_path, monkeypatch):
 def seeded_db(temp_db):
     temp_db.seed_db()
     return temp_db
+
+
+@pytest.fixture
+def client(temp_db):
+    """Flask test client whose requests hit the temporary database."""
+    from app import app
+
+    app.config["TESTING"] = True
+    return app.test_client()
